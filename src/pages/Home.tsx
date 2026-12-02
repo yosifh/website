@@ -15,15 +15,15 @@ import {
   X,
 } from "lucide-react";
 import {
-  clients,
   images,
   navItems,
   profile,
-  projects,
   services,
   skillGroups,
   stats,
 } from "@/data";
+import Work from "@/components/Work";
+import Clients from "@/components/Clients";
 
 /**
  * فلسفة الصفحة: أرضية بيضاء، والأخضر #01BC6D هو لون الفعل الوحيد.
@@ -107,12 +107,9 @@ function SectionHead({
   );
 }
 
-type Filter = "all" | "apps" | "websites";
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [projectFilter, setProjectFilter] = useState<Filter>("all");
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
@@ -131,12 +128,6 @@ export default function Home() {
     transition: { duration: 0.8, delay, ease: EASE },
   });
 
-  const filteredProjects = projects.filter((project) => {
-    if (projectFilter === "all") return true;
-    if (projectFilter === "apps") return project.category.includes("تطبيق");
-    if (projectFilter === "websites") return project.category.includes("موقع") || project.category.includes("منصة") || project.category.includes("SaaS");
-    return true;
-  });
 
   return (
     <main className="site-shell" dir="rtl">
@@ -266,69 +257,7 @@ export default function Home() {
             note="كل عمل هنا وصل إلى مستخدميه: على متجر التطبيقات، أو على نطاق العميل، أو على سيرفر يعمل الآن. والحالة مكتوبة بصراحة على كل بطاقة."
           />
 
-          <Reveal delay={0.05}>
-            <div className="projects-filter">
-              <button
-                className={`filter-btn ${projectFilter === "all" ? "active" : ""}`}
-                onClick={() => setProjectFilter("all")}
-              >
-                الكل
-              </button>
-              <button
-                className={`filter-btn ${projectFilter === "apps" ? "active" : ""}`}
-                onClick={() => setProjectFilter("apps")}
-              >
-                تطبيقات
-              </button>
-              <button
-                className={`filter-btn ${projectFilter === "websites" ? "active" : ""}`}
-                onClick={() => setProjectFilter("websites")}
-              >
-                مواقع ومنصات
-              </button>
-            </div>
-          </Reveal>
-
-          <div className="projects-grid">
-            {filteredProjects.map((project, index) => (
-              <Reveal key={project.slug} delay={(index % 2) * 0.08}>
-                <article className="project-card">
-                  <div className={`project-cover cover-${project.fit}`}>
-                    <span className={`status-pill status-${project.tone}`}>{project.status}</span>
-                    <img src={project.image} alt={project.imageAlt} loading="lazy" />
-                  </div>
-
-                  <div className="project-body">
-                    <span className="project-client">{project.client}</span>
-                    <h3>{project.title}</h3>
-                    <span className="project-category">{project.category}</span>
-                    <p>{project.description}</p>
-
-                    <div className="project-tags">
-                      {project.tags.map((tag) => (
-                        <span className="tag" key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {project.href ? (
-                      <a
-                        href={project.href}
-                        className="project-link"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {project.linkLabel ?? "زُر المشروع"} <ArrowUpLeft size={17} />
-                      </a>
-                    ) : (
-                      <span className="project-note">عرض خاص عند الطلب</span>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <Work />
         </div>
       </section>
 
@@ -414,40 +343,13 @@ export default function Home() {
                 جهات وثقت بي — <em>في العراق وخارجه.</em>
               </>
             }
-            note="من عيادة في شارع بيكر بلندن، إلى شركة مقاولات في بغداد، إلى مؤسسات تعليمية في العراق."
+            note="من عيادة في شارع بيكر بلندن، إلى شركات في بغداد وكربلاء وكركوك، إلى مصانع ومصدّرين في الصين وهونغ كونغ."
           />
 
-          <div className="clients-grid">
-            {clients.map((client, index) => {
-              const Tile = client.href ? "a" : "div";
-              return (
-                <Reveal key={client.name} delay={(index % 4) * 0.06}>
-                  <Tile
-                    className="client-tile"
-                    {...(client.href
-                      ? { href: client.href, target: "_blank", rel: "noreferrer" }
-                      : {})}
-                  >
-                    <div className="client-logo">
-                      {client.logo ? (
-                        <img src={client.logo} alt={client.name} loading="lazy" />
-                      ) : (
-                        <span className="client-logo-text">{client.name}</span>
-                      )}
-                    </div>
-                    <div className="client-meta">
-                      <div>
-                        <strong>{client.name}</strong>
-                        <span>{client.sector}</span>
-                      </div>
-                      {client.href && <ArrowUpLeft size={17} className="client-arrow" />}
-                    </div>
-                  </Tile>
-                </Reveal>
-              );
-            })}
-          </div>
         </div>
+        <Reveal>
+          <Clients />
+        </Reveal>
       </section>
 
       {/* ─── تواصل ────────────────────────────────────────────────── */}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Shaoxing Maobiao Trading">
+  <defs>
+    <clipPath id="mb-clip"><rect x="2" y="2" width="96" height="96" rx="22"/></clipPath>
+    <clipPath id="mb-mclip"><rect x="40" y="27" width="56" height="50"/></clipPath>
+    <linearGradient id="mb-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D38E"/><stop offset="1" stop-color="#C99A48"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="#14284B"/>
+  <g clip-path="url(#mb-clip)" stroke="#F3ECDF" stroke-opacity=".09" stroke-width="1.4">
+    <path d="M0 14H100M0 24H100M0 34H100M0 44H100M0 54H100M0 64H100M0 74H100M0 84H100M0 94H100"/>
+  </g>
+  <!-- SM monogram: gold ribbons forming S and a folded M -->
+  <path d="M34.77 36.04A10.5 10.5 0 1 0 26.5 53.0A10.5 10.5 0 1 1 18.23 69.96" fill="none" stroke="url(#mb-gold)" stroke-width="10" stroke-linecap="butt"/>
+  <g clip-path="url(#mb-mclip)" fill="none" stroke-width="10">
+    <path d="M53 27L68.5 50L84 27" stroke="#B8893E" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path d="M53 22V77M84 22V77" stroke="url(#mb-gold)"/>
+  </g>
+</svg>
