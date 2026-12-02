@@ -320,9 +320,11 @@ export const projects: Project[] = [
     image: "/assets/work/tenaris.jpg",
     imageAlt: "موقع شركة تيناريس للإطارات",
     fit: "wide",
-    status: "تم التسليم",
+    status: "مباشر",
     tone: "live",
-    tags: ["كتالوج منتجات", "ثلاث لغات", "Railway"],
+    tags: ["كتالوج منتجات", "ثلاث لغات", "Vercel"],
+    href: "https://qingdao-tenaris-website.vercel.app/",
+    linkLabel: "زُر الموقع",
   },
   {
     slug: "shuya-textile",
